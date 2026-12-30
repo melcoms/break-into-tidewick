@@ -1,0 +1,8 @@
+{
+  "name": "break-into-tidewick",
+  "compatibility_date": "2026-12-01",
+  "routes": [{ "pattern": "tidewick.melcom.dev", "custom_domain": true }],
+  "workers_dev": false,
+  // Only files. The shop, its database and its holes are all in the visitor's browser.
+  "assets": { "directory": "./dist" },
+}

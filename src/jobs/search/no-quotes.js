@@ -1,0 +1,6 @@
+// Finds furniture by name. Answers /search?q=oak
+function search(request, db) {
+  const words = (request.query.q ?? "").replaceAll("'", "");
+  const found = db.all(`SELECT id, name, price, about FROM products WHERE name LIKE '%${words}%'`);
+  return page("Search", searchBox(words), productList(found));
+}

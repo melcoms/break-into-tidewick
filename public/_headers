@@ -1,0 +1,17 @@
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; worker-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+
+# Runs the code that players smuggle into a page. It can't load or send anything.
+/frame
+  ! Content-Security-Policy
+  Content-Security-Policy: sandbox allow-scripts allow-forms; default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'
+
+# Runs the shop's files, and the player's repairs. It can't load or send anything either.
+/assets/worker-*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'none'; script-src 'self' 'unsafe-eval'
+
+# The frame has no origin of its own, so it needs permission to use the typefaces.
+/fonts/*
+  Access-Control-Allow-Origin: *

@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tidewick</title>
+    <!-- Shows the pretend shop's pages. It's walled off from the game: code that a player smuggles
+         into a page really runs, but only in here. -->
+    <style>
+      @font-face {
+        font-family: "Young Serif";
+        src: url("/fonts/young-serif.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "Familjen Grotesk";
+        font-weight: 400 700;
+        src: url("/fonts/familjen-grotesk.woff2") format("woff2");
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f7f0e4;
+        color: #2a1c14;
+        font:
+          16px/1.55 "Familjen Grotesk",
+          system-ui,
+          sans-serif;
+      }
+      header,
+      footer {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 1.25rem;
+        align-items: center;
+        padding: 1rem 1.5rem;
+      }
+      header {
+        background: #2f4a3a;
+        color: #f7f0e4;
+      }
+      .logo {
+        margin-right: auto;
+        font:
+          1.5rem "Young Serif",
+          Georgia,
+          serif;
+        text-decoration: none;
+      }
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem 1rem;
+      }
+      main {
+        max-width: 46rem;
+        padding: 1.5rem;
+      }
+      footer {
+        color: #6d594b;
+        font-size: 0.9rem;
+      }
+      a {
+        color: inherit;
+        text-underline-offset: 0.2em;
+      }
+      h1 {
+        margin: 0 0 1rem;
+        font:
+          2rem/1.15 "Young Serif",
+          Georgia,
+          serif;
+      }
+      h2 {
+        margin: 0;
+        font:
+          1.15rem/1.3 "Young Serif",
+          Georgia,
+          serif;
+      }
+      article {
+        margin-bottom: 1.5rem;
+      }
+      .products {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+        gap: 0.75rem;
+        padding: 0;
+        list-style: none;
+      }
+      .products li {
+        display: grid;
+        align-content: start;
+        gap: 0.35rem;
+        padding: 1rem;
+        border-radius: 0.6rem;
+        background: #fffaf0;
+        overflow-wrap: anywhere;
+      }
+      .products p {
+        margin: 0;
+      }
+      form {
+        display: grid;
+        gap: 0.9rem;
+        max-width: 24rem;
+      }
+      .search {
+        grid-template-columns: 1fr auto;
+      }
+      label {
+        display: grid;
+        gap: 0.25rem;
+      }
+      input {
+        width: 100%;
+        padding: 0.6rem 0.75rem;
+        border: 1px solid #8a7565;
+        border-radius: 0.4rem;
+        background: #fffdf8;
+        color: inherit;
+        font: inherit;
+      }
+      button {
+        justify-self: start;
+        padding: 0.65rem 1.2rem;
+        border: 0;
+        border-radius: 0.4rem;
+        background: #2f4a3a;
+        color: #f7f0e4;
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      dl {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 0.4rem 1.25rem;
+      }
+      dt {
+        color: #6d594b;
+      }
+      dd {
+        margin: 0;
+        overflow-wrap: anywhere;
+      }
+      table {
+        border-collapse: collapse;
+      }
+      th,
+      td {
+        padding: 0.5rem 0.75rem 0.5rem 0;
+        border-bottom: 1px solid #dccdb8;
+        text-align: left;
+        vertical-align: top;
+      }
+      pre {
+        padding: 1rem;
+        border-radius: 0.6rem;
+        background: #fbe3da;
+        color: #7f2412;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+    </style>
+  </head>
+  <body>
+    <script>
+      const tell = (message) => parent.postMessage(message, "*");
+      let cookie = "";
+
+      // A sandboxed page has no cookies of its own, and its message boxes would cover the real page.
+      Object.defineProperty(document, "cookie", { get: () => cookie, set: () => {} });
+      for (const box of ["alert", "confirm", "prompt"]) {
+        window[box] = (message) => tell({ kind: "alert", message: String(message) });
+      }
+
+      /** Scripts that arrive as text only run once they've been made anew. */
+      function runScripts() {
+        for (const old of document.body.querySelectorAll("script")) {
+          const script = document.createElement("script");
+          for (const { name, value } of old.attributes) script.setAttribute(name, value);
+          script.textContent = old.textContent;
+          old.replaceWith(script);
+        }
+      }
+
+      addEventListener("message", ({ source, data }) => {
+        if (source !== parent) return;
+        cookie = data.cookie;
+        document.body.innerHTML = data.html;
+        runScripts();
+        document.querySelector("[autofocus]")?.focus();
+      });
+
+      document.addEventListener("click", (event) => {
+        const link = event.target.closest?.("a[href]");
+        if (!link) return;
+        event.preventDefault();
+        tell({ kind: "visit", method: "GET", address: link.getAttribute("href") });
+      });
+
+      document.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const form = event.target;
+        tell({
+          kind: "visit",
+          method: form.getAttribute("method") === "post" ? "POST" : "GET",
+          address: form.getAttribute("action") ?? "",
+          form: Object.fromEntries(new FormData(form)),
+        });
+      });
+
+      tell({ kind: "ready" });
+    </script>
+  </body>
+</html>

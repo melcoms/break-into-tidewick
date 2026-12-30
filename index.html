@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Break into Tidewick</title>
+    <meta
+      name="description"
+      content="A game about website security. Break into a small furniture shop, with permission, and then repair what you broke."
+    />
+    <meta name="theme-color" content="#2b1c14" />
+    <link rel="canonical" href="https://tidewick.melcom.dev/" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://tidewick.melcom.dev/" />
+    <meta property="og:title" content="Break into Tidewick" />
+    <meta
+      property="og:description"
+      content="Five ways into a furniture shop, and five holes to close. Don't worry, you have a letter."
+    />
+  </head>
+  <body>
+    <main>
+      <section id="home">
+        <div class="intro">
+          <h1>Break into Tidewick</h1>
+          <p class="lead">Five ways into a furniture shop. Five holes to close.</p>
+          <p>
+            Tidewick Furniture is about to open its first online shop, and it's full of holes. Find
+            your way in like an attacker would. Then open the code and repair it.
+          </p>
+          <button id="start" class="next" type="button">Take the job</button>
+          <ol id="jobs" aria-label="Jobs"></ol>
+          <p id="total" class="note"></p>
+        </div>
+        <div id="permission"></div>
+      </section>
+
+      <div id="game" hidden>
+        <nav>
+          <button id="go-home" class="quiet" type="button">All jobs</button>
+          <span id="where"></span>
+          <button id="show-letter" class="quiet" type="button">The letter</button>
+        </nav>
+        <div id="stage"></div>
+      </div>
+      <dialog id="letter" aria-label="Letter of permission"></dialog>
+    </main>
+
+    <footer>
+      <p>
+        The shop is pretend and runs only in your browser. Never try this on a real website without
+        a letter of your own.
+      </p>
+      <p>
+        <a href="https://phish.melcom.dev/">Spot the Phish</a> is set in the same world. See
+        <a href="https://github.com/melcoms/break-into-tidewick">the code</a>, or more from
+        <a href="https://melcomsmit.com/">Melcom Smit</a>.
+      </p>
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

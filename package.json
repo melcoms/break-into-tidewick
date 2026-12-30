@@ -1,0 +1,30 @@
+{
+  "name": "break-into-tidewick",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "check": "tsc",
+    "format": "prettier --write .",
+    "test": "vitest run",
+    "build": "tsc && vite build",
+    "deploy": "npm test && npm run build && wrangler deploy"
+  },
+  "devDependencies": {
+    "@types/jsdom": "^30.0.0",
+    "@types/node": "^26.6.12",
+    "@types/sql.js": "^1.16.1",
+    "jsdom": "^31.3.0",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
+  },
+  "dependencies": {
+    "sql.js": "^1.17.0"
+  }
+}
